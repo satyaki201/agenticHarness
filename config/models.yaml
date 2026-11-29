@@ -1,0 +1,39 @@
+description: |
+  Configuration for open-source Ollama models used in the Agentic harness.
+  Categorized by functionality, latency, and resource footprint for dynamic routing.
+
+models:
+  - name: "qwen3:1.7b" 
+    type: "llm"
+    tier: "fast"
+    reasoning: "low"
+    context_window: 32768
+    categories:
+      - "pii_identification"
+      - "cost_and_memory_estimation"
+      - "quick_classification"
+    parameters:
+      temperature: 0.0
+      format: "json"
+
+  - name: "qwen3:8b-q4_K_M"
+    type: "llm"
+    tier: "reasoning"
+    reasoning: "high"
+    context_window: 32768
+    categories:
+      - "long_task_summarization"
+      - "tool_identification"
+      - "code_review"
+      - "complex_reasoning"
+    parameters:
+      temperature: 0.2
+      num_ctx: 16384 
+
+  - name: "mxbai-embed-large:latest"
+    type: "embedding"
+    tier: "utility"
+    reasoning: "low"
+    categories:
+      - "semantic_memory"
+      - "vector_search"
